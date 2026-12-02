@@ -55,10 +55,12 @@
   }
   function showError(message){$('#caseLoading').innerHTML=`<p>${esc(message)}</p><a class="button button-light" href="/portfolio/">Back to portfolio ↗</a>`;}
   const menuToggle=$('[data-menu-toggle]');const nav=$('[data-site-nav]');
+  if(!nav?.dataset.mdAdvanced){
   menuToggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');document.body.classList.toggle('menu-open',open);menuToggle.setAttribute('aria-expanded',String(open));});
   nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');document.body.classList.remove('menu-open');}));
   const siteHeader=$('.site-header');const syncHeader=()=>siteHeader?.classList.toggle('is-scrolled',scrollY>24);
   syncHeader();addEventListener('scroll',syncHeader,{passive:true});
+  }
   document.querySelectorAll('[data-current-year]').forEach(el=>el.textContent=new Date().getFullYear());
   (async()=>{
     const slug=new URLSearchParams(location.search).get('slug')||location.pathname.match(/^\/portfolio\/projects\/([^/]+)\/?$/)?.[1];

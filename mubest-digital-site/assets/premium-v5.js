@@ -16,7 +16,7 @@
   }
   function mountMega(services){
     const nav=$('.site-header .nav[data-site-nav]'),original=nav?.querySelector('a[href="/services/"]');
-    if(!original||!Array.isArray(services)||!services.length||nav.querySelector('.v5-services-menu'))return;
+    if(nav?.dataset.mdAdvanced||!original||!Array.isArray(services)||!services.length||nav.querySelector('.v5-services-menu'))return;
     const wrapper=document.createElement('div');wrapper.className='v5-services-menu';
     original.parentNode.insertBefore(wrapper,original);wrapper.appendChild(original);
     const toggle=document.createElement('button');toggle.type='button';toggle.className='v5-services-toggle';toggle.setAttribute('aria-label','Browse website services');toggle.setAttribute('aria-haspopup','true');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','v5ServicesSubmenu');toggle.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';wrapper.append(toggle);
@@ -129,7 +129,7 @@
     mountMega(services);
     if(document.body.dataset.page==='case-study'){
       const link=document.createElement('link');link.rel='stylesheet';link.href='/assets/portfolio-categories.css?v=2';document.head.append(link);
-      try { const module=await import('/assets/portfolio-categories.js?v=2');module.initPortfolioCategories(data.portfolio||[],data.settings||{}); }
+      try { const module=await import('/assets/portfolio-categories.js?v=header-v1');module.initPortfolioCategories(data.portfolio||[],data.settings||{}); }
       catch(error){console.warn('Portfolio navigation unavailable on case study:',error);}
     }
     // Global header search retired; keep page-specific filters intact.

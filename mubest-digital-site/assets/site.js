@@ -20,7 +20,7 @@ if(headerTools){
  const style=document.createElement('link');style.rel='stylesheet';style.href='/assets/header-login.css?v=1';document.head.append(style);
 }
 document.querySelectorAll('.site-footer .footer-col:first-of-type,.growth-footer').forEach(footer=>{if(!footer.querySelector('a[href="/client-portal/"]')){const a=document.createElement('a');a.href='/client-portal/';a.textContent='Client portal';footer.append(a);}});
-if (menuToggle && nav) {
+if (menuToggle && nav && !nav.dataset.mdAdvanced) {
   menuToggle.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     document.body.classList.toggle('menu-open', open);
@@ -32,7 +32,7 @@ if (menuToggle && nav) {
   }));
 }
 const siteHeader = document.querySelector('.site-header');
-if (siteHeader) {
+if (siteHeader && !siteHeader.classList.contains('md-advanced-header')) {
   const syncHeader = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
   syncHeader(); window.addEventListener('scroll', syncHeader, { passive: true });
 }
@@ -58,13 +58,13 @@ document.querySelectorAll('[data-current-year]').forEach(node=>node.textContent=
 const editorPreview=new URLSearchParams(location.search).has('mubest-editor');
 if(editorPreview){const bridge=document.createElement('script');bridge.src='/assets/visual-editor-bridge.js?v=2-direct';document.body.appendChild(bridge);}
 if(!editorPreview){
-  const premium=document.createElement('script');premium.src='/assets/premium-v5.js?v=login-v1';premium.defer=true;document.body.appendChild(premium);
+  const premium=document.createElement('script');premium.src='/assets/premium-v5.js?v=header-v1';premium.defer=true;document.body.appendChild(premium);
 }
 if(!editorPreview){
   const assistant=document.createElement('script');assistant.src='/assets/ai-widget.js?v=quota-fallback-v1';assistant.defer=true;document.body.appendChild(assistant);
 }
 
-const cmsScript=document.createElement('script');cmsScript.src='/assets/cms-public.js?v=business-v2';cmsScript.defer=true;
+const cmsScript=document.createElement('script');cmsScript.src='/assets/cms-public.js?v=header-v1';cmsScript.defer=true;
 cmsScript.addEventListener('load',()=>{
   const brandTheme=document.createElement('link');brandTheme.rel='stylesheet';brandTheme.href='/assets/brand-two-color.css';brandTheme.dataset.brandTheme='two-colour';document.head.appendChild(brandTheme);
   if(!document.querySelector('[data-premium-v6-css]')){

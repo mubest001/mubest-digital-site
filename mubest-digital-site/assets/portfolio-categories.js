@@ -28,7 +28,7 @@ export function initPortfolioCategories(projects, settings={}) {
   const slugFor = new Map(activeCategories.map(name=>[slug(name),name]));
   const nav = document.querySelector('.site-header .nav[data-site-nav]');
   const portfolioLink = nav?.querySelector('a[href="/portfolio/"]');
-  if (portfolioLink && activeCategories.length && !nav.querySelector('.md-portfolio-menu')) {
+  if (!nav?.dataset.mdAdvanced && portfolioLink && activeCategories.length && !nav.querySelector('.md-portfolio-menu')) {
     const wrapper=document.createElement('div');
     wrapper.className='md-portfolio-menu';
     portfolioLink.parentNode.insertBefore(wrapper,portfolioLink);
