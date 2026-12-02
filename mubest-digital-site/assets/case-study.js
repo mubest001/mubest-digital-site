@@ -5,7 +5,7 @@
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const url=v=>{const s=String(v||'').trim();return /^https?:\/\//i.test(s)||/^\/(?!\/)/.test(s)?s:'';};
   const list=v=>Array.isArray(v)?v.filter(Boolean):String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  const linkTo=item=>'/portfolio/project/?slug='+encodeURIComponent(String(item.slug||''));
+  const linkTo=item=>'/portfolio/projects/'+encodeURIComponent(String(item.slug||''))+'/';
   const detailBlock=(title,content)=>String(content||'').trim()?`<section class="case-detail-section"><span class="eyebrow">${esc(title)}</span><div class="case-paragraphs">${String(content).trim().split(/\n\s*\n|\n/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</div></section>`:'';
   function chipBlock(title,items){const entries=list(items);return entries.length?`<div class="case-chip-group"><h3>${esc(title)}</h3><div class="case-chips">${entries.map(e=>`<span>${esc(e)}</span>`).join('')}</div></div>`:'';}
   function render(data,project){
@@ -60,7 +60,7 @@
   syncHeader();addEventListener('scroll',syncHeader,{passive:true});
   document.querySelectorAll('[data-current-year]').forEach(el=>el.textContent=new Date().getFullYear());
   (async()=>{
-    const slug=new URLSearchParams(location.search).get('slug');
+    const slug=new URLSearchParams(location.search).get('slug')||location.pathname.match(/^\/portfolio\/projects\/([^/]+)\/?$/)?.[1];
     if(!slug||slug.length>180){showError('This project could not be found.');return;}
     try{
       const data=await (window.MubestPublicContentPromise ||= fetch('/api/public-content',{cache:'no-store'}).then(async res=>{if(!res.ok)throw new Error('Portfolio details are temporarily unavailable.');return res.json();}));

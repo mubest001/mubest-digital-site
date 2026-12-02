@@ -13,6 +13,18 @@
     {
       "source": "/blog-sitemap.xml",
       "destination": "/api/growth-content?mode=blog-sitemap"
+    },
+    {
+      "source": "/portfolio/projects/",
+      "destination": "/api/growth-content?mode=project-directory"
+    },
+    {
+      "source": "/portfolio/projects/:slug/",
+      "destination": "/api/growth-content?mode=project-page&slug=:slug"
+    },
+    {
+      "source": "/project-sitemap.xml",
+      "destination": "/api/growth-content?mode=project-sitemap"
     }
   ]
 }
