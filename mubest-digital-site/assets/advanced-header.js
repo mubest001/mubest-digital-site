@@ -21,7 +21,7 @@ let opened=null,closeTimer;
 function closeMenu(focus=false){clearTimeout(closeTimer);if(!opened)return;const m=opened;opened=null;m.wrap.classList.remove('is-open');m.button.setAttribute('aria-expanded','false');m.panel.hidden=true;if(focus)m.button.focus();}
 function openMenu(m){clearTimeout(closeTimer);if(opened===m)return;closeMenu();opened=m;m.wrap.classList.add('is-open');m.button.setAttribute('aria-expanded','true');m.panel.hidden=false;}
 function closeMobile(focus=false){closeMenu();nav.classList.remove('open');document.body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation');if(focus)toggle.focus();}
-function measure(){header.style.setProperty('--md-menu-space',Math.max(120,window.innerHeight-header.getBoundingClientRect().bottom-12)+'px');header.classList.toggle('is-scrolled',scrollY>24);}
+function measure(){header.style.setProperty('--md-menu-space',Math.max(120,window.innerHeight-header.getBoundingClientRect().bottom-20)+'px');header.classList.toggle('is-scrolled',scrollY>24);}
 measure();window.addEventListener('resize',measure,{passive:true});window.addEventListener('scroll',measure,{passive:true});if('ResizeObserver'in window){const obs=new ResizeObserver(measure);obs.observe(header);}
 desktop.addEventListener('change',()=>{closeMobile();measure();});
 toggle.addEventListener('click',()=>{if(nav.classList.contains('open'))closeMobile();else{measure();nav.classList.add('open');document.body.classList.add('menu-open');toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close navigation');}});
@@ -33,7 +33,7 @@ const body=el('div','md-mega-body'),grid=el('div','md-mega-grid'),side=el('aside
 original.before(wrap);wrap.append(original,button,panel);const m={wrap,button,panel,grid,top};menus.push(m);
 button.addEventListener('click',()=>opened===m?closeMenu():openMenu(m));
 button.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();openMenu(m);panel.querySelector('a')?.focus();}});
-wrap.addEventListener('pointerenter',()=>{if(desktop.matches&&hover.matches)openMenu(m);});wrap.addEventListener('pointerleave',()=>{if(desktop.matches&&hover.matches&&!wrap.contains(document.activeElement))closeTimer=setTimeout(()=>{if(opened===m)closeMenu();},180);});
+wrap.addEventListener('pointerenter',()=>{if(desktop.matches&&hover.matches)openMenu(m);});wrap.addEventListener('pointerleave',()=>{if(desktop.matches&&hover.matches&&!wrap.contains(document.activeElement))closeTimer=setTimeout(()=>{if(opened===m)closeMenu();},260);});
 wrap.addEventListener('focusout',()=>{setTimeout(()=>{if(opened===m&&!wrap.contains(document.activeElement)&&!(desktop.matches&&hover.matches&&wrap.matches(':hover')))closeMenu();},0);});
 grid.append(link(href,'md-mega-fallback','Browse '+name.toLowerCase()+' →'));return m;}
 const services=makeMenu('Services','/services/','Find the right digital service.','Explore our full range of digital capabilities.');

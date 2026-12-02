@@ -56,3 +56,59 @@
 }
 @media(max-width:600px){.site-header.md-advanced-header .md-mega-grid{grid-template-columns:1fr}.site-header.md-advanced-header .md-mega-panel .md-mega-grid a{padding:10px 6px!important}.site-header.md-advanced-header .md-project-thumb{flex-basis:62px;width:62px}.site-header.md-advanced-header .md-client-login{flex-basis:38px;width:38px;min-width:38px;height:38px}.site-header.md-advanced-header .menu-toggle{width:40px;height:40px;flex-basis:40px}}
 @media(prefers-reduced-motion:reduce){.site-header.md-advanced-header *{animation:none!important;transition:none!important}}
+
+/* Floating glass header — selected concept 01. Outer inset + bar height preserve
+   the previous 88px/76px page offset. Dark tint maintains legibility on white. */
+.site-header.md-advanced-header{
+ --md-float-top:14px;
+ position:fixed!important;
+ inset:var(--md-float-top) 0 auto!important;
+ width:min(1440px,calc(100% - 48px));max-width:none;margin-inline:auto;
+ box-sizing:border-box;
+ background:rgba(23,25,31,.82)!important;
+ background-image:linear-gradient(125deg,rgba(255,255,255,.07),transparent 46%,rgba(69,99,245,.045))!important;
+ border:1px solid rgba(255,255,255,.27)!important;
+ border-radius:19px;
+ box-shadow:0 12px 36px rgba(8,12,22,.23),inset 0 1px 0 rgba(255,255,255,.09);
+ backdrop-filter:blur(24px) saturate(145%);
+ -webkit-backdrop-filter:blur(24px) saturate(145%);
+ transition:background-color .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.site-header.md-advanced-header.is-scrolled{
+ background:rgba(23,25,31,.91)!important;
+ border-color:rgba(255,255,255,.22)!important;
+ box-shadow:0 9px 28px rgba(8,12,22,.24),inset 0 1px 0 rgba(255,255,255,.07)
+}
+body.has-cms-announcement .site-header.md-advanced-header{top:calc(39px + var(--md-float-top))!important}
+.site-header.md-advanced-header .header-inner{width:100%;min-height:72px;padding:0 clamp(15px,1.8vw,26px);box-sizing:border-box;gap:clamp(10px,1.3vw,22px)}
+.site-header.md-advanced-header .brand-logo{width:clamp(158px,16.2vw,222px)}
+.site-header.md-advanced-header .nav{gap:clamp(8px,1.05vw,17px)}
+.site-header.md-advanced-header .nav>a,.site-header.md-advanced-header .md-nav-group>a{color:#f0f1f5!important}
+.site-header.md-advanced-header .nav>a.active,.site-header.md-advanced-header .md-nav-group>a.active,.site-header.md-advanced-header .nav>a:hover,.site-header.md-advanced-header .md-nav-group>a:hover{color:#b9e769!important}
+.site-header.md-advanced-header .header-cta{min-height:43px;box-shadow:0 4px 15px #b9e76916}
+.site-header.md-advanced-header .md-client-login{border-color:#ffffff50}
+.site-header.md-advanced-header .md-mega-panel{top:calc(100% + 9px);width:min(1150px,calc(100% - 16px));border-radius:16px;box-shadow:0 20px 55px rgba(8,12,22,.24)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .site-header.md-advanced-header{background:#242731!important}
+}
+@media(max-width:1100px){
+ .site-header.md-advanced-header{--md-float-top:10px;width:calc(100% - 24px);border-radius:16px}
+ .site-header.md-advanced-header .header-inner{min-height:64px;padding:0 14px;gap:10px}
+ .site-header.md-advanced-header .brand-logo{width:clamp(148px,35vw,210px);max-width:48vw}
+ body.menu-open .site-header.md-advanced-header,body.menu-open .site-header.md-advanced-header.is-scrolled{background:rgba(23,25,31,.96)!important}
+ .site-header.md-advanced-header .nav,body.has-cms-announcement .site-header.md-advanced-header .nav{
+  inset:calc(100% + 9px) 0 auto!important;
+  width:100%!important;height:auto!important;
+  max-height:var(--md-menu-space,75dvh)!important;
+  padding:12px 16px 18px!important;
+  border:1px solid #ffffff28;border-radius:15px!important;
+  background:#20232b!important;box-shadow:0 18px 40px #0005
+ }
+ .site-header.md-advanced-header .md-mega-panel{width:100%;box-shadow:none}
+}
+@media(max-width:420px){
+ .site-header.md-advanced-header{width:calc(100% - 16px)}
+ .site-header.md-advanced-header .header-inner{padding:0 10px;gap:8px}
+ .site-header.md-advanced-header .brand-logo{width:clamp(132px,43vw,175px);max-width:46vw}
+}
+@media(prefers-reduced-motion:reduce){.site-header.md-advanced-header{transition:none!important}}
