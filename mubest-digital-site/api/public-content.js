@@ -26,7 +26,7 @@ export default async function handler(req, res) {
       query("SELECT slug,published FROM site_pages WHERE status='published'"),
       query("SELECT id,slug,title,category,excerpt,description,cover_image,gallery,project_url,featured,sort_order,details FROM portfolio_projects WHERE status='published' ORDER BY featured DESC,sort_order ASC,created_at DESC"),
       query("SELECT id,slug,title,summary,description,tag,icon,deliverables,sort_order FROM services WHERE status='published' ORDER BY sort_order ASC,id ASC"),
-      query("SELECT t.id,f.name,f.role,f.company,f.quote,t.avatar_url,f.rating,t.sort_order,f.service_slug,f.project_slug,t.featured FROM testimonials t JOIN feedback_submissions f ON f.testimonial_id=t.id JOIN portal_projects p ON p.id=f.portal_project_id WHERE t.status='published' AND f.status='approved' AND f.consent AND p.confirmed_at IS NOT NULL ORDER BY t.featured DESC,t.sort_order ASC,t.id DESC"),
+      query("SELECT t.id,f.name,f.role,f.company,f.quote,t.avatar_url,f.rating,t.sort_order,f.service_slug,f.project_slug,t.featured FROM testimonials t JOIN feedback_submissions f ON f.testimonial_id=t.id JOIN portal_projects p ON p.id=f.portal_project_id WHERE t.status='published' AND f.status='approved' AND f.consent AND p.confirmed_at IS NOT NULL AND NOT (f.project_slug='luxury-real-estate-video-advertisement' AND f.quote ILIKE '%Grand Haven Suites%') ORDER BY t.featured DESC,t.sort_order ASC,t.id DESC"),
       query("SELECT id,question,answer,sort_order FROM faqs WHERE status='published' ORDER BY sort_order ASC,id ASC")
     ]);
     const settings = Object.fromEntries(settingsRows.map(row => [row.key, row.value]));

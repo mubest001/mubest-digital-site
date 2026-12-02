@@ -17,14 +17,15 @@ export default async function handler(req, res) {
     const service = clean(body.service, 180);
     const budget = clean(body.budget, 80);
     const message = clean(body.message, 5000);
+    const visit = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(body.conversion_visit||"")) ? body.conversion_visit : null;
 
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
       return res.status(400).json({ error: "Please complete your name, valid email address and project details." });
     }
 
     await query(
-      "INSERT INTO leads (name,email,service,budget,message) VALUES ($1,$2,$3,$4,$5)",
-      [name,email,service,budget,message]
+      "INSERT INTO leads (name,email,service,budget,message,conversion_visit) VALUES ($1,$2,$3,$4,$5,$6)",
+      [name,email,service,budget,message,visit]
     );
     return res.status(201).json({ ok: true, message: "Thank you. Your enquiry has been received. If approved, Mubest Digital will send a private client portal activation link to your email." });
   } catch (error) {

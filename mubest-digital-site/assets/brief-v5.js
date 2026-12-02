@@ -205,7 +205,7 @@
     };
     busy=true;submit.disabled=true;submit.textContent='Sending your brief…';error('');
     try{
-      const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,conversion_visit:window.MubestConversionVisit||null})});
       const body=await response.json().catch(()=>({}));
       if(!response.ok)throw new Error(body.error||'Something went wrong. Please try again.');
       document.querySelector('.v5-brief-section').hidden=true;
