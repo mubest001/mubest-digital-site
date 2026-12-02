@@ -112,3 +112,21 @@ body.has-cms-announcement .site-header.md-advanced-header{top:calc(39px + var(--
  .site-header.md-advanced-header .brand-logo{width:clamp(132px,43vw,175px);max-width:46vw}
 }
 @media(prefers-reduced-motion:reduce){.site-header.md-advanced-header{transition:none!important}}
+
+/* LIQUID GLASS V3 — iPhone-inspired translucent material. */
+.site-header.md-advanced-header{
+ background-color:rgba(12,16,25,.27)!important;
+ background-image:linear-gradient(118deg,rgba(255,255,255,.22),rgba(255,255,255,.08) 18%,rgba(255,255,255,.015) 48%,rgba(255,255,255,.10)),linear-gradient(105deg,rgba(12,16,25,.12),rgba(12,16,25,.24))!important;
+ background-blend-mode:screen,normal;
+ -webkit-backdrop-filter:blur(30px) saturate(185%) brightness(.68) contrast(112%)!important;
+ backdrop-filter:blur(30px) saturate(185%) brightness(.68) contrast(112%)!important;
+ border:1px solid rgba(255,255,255,.46)!important;
+ box-shadow:0 12px 38px rgba(8,12,22,.18),inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.12)!important;
+}
+.site-header.md-advanced-header::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.035) 26%,transparent 62%,rgba(255,255,255,.035)),linear-gradient(110deg,rgba(255,255,255,.08),transparent 42%,rgba(255,255,255,.06));opacity:.8}
+.site-header.md-advanced-header .header-inner{position:relative;z-index:1}
+.site-header.md-advanced-header .nav>a,.site-header.md-advanced-header .md-nav-group>a,.site-header.md-advanced-header .md-nav-expand,.site-header.md-advanced-header .md-client-login{text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.site-header.md-advanced-header.is-scrolled{background-color:rgba(12,16,25,.32)!important;background-image:linear-gradient(118deg,rgba(255,255,255,.20),rgba(255,255,255,.045) 28%,rgba(255,255,255,.08)),linear-gradient(105deg,rgba(12,16,25,.14),rgba(12,16,25,.26))!important;-webkit-backdrop-filter:blur(32px) saturate(190%) brightness(.64) contrast(114%)!important;backdrop-filter:blur(32px) saturate(190%) brightness(.64) contrast(114%)!important;border-color:rgba(255,255,255,.42)!important;box-shadow:0 10px 34px rgba(8,12,22,.2),inset 0 1px 0 rgba(255,255,255,.43),inset 0 -1px 0 rgba(255,255,255,.11)!important}
+.site-header.md-advanced-header .md-mega-panel{z-index:1105}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.site-header.md-advanced-header{background:rgba(23,25,31,.88)!important}}
+@media(max-width:1100px){.site-header.md-advanced-header{background-color:rgba(12,16,25,.31)!important;-webkit-backdrop-filter:blur(27px) saturate(180%) brightness(.68) contrast(112%)!important;backdrop-filter:blur(27px) saturate(180%) brightness(.68) contrast(112%)!important}.site-header.md-advanced-header::before{opacity:.72}.site-header.md-advanced-header.is-scrolled{background-color:rgba(12,16,25,.36)!important}}
