@@ -18,6 +18,7 @@
     $('#caseTitle').textContent=project.title;
     $('#caseExcerpt').textContent=project.excerpt||project.description||'A closer look at the work.';
     document.title=`${project.title} · Portfolio | Mubest Digital`;
+    let canonical=$('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical);}canonical.href=location.origin+'/portfolio/projects/'+encodeURIComponent(project.slug)+'/';
     const description=$('meta[name="description"]');if(description)description.content=(project.excerpt||project.description||'Project case study').slice(0,170);
     const actions=[];
     if(url(project.project_url))actions.push(`<a class="button button-light" href="${esc(url(project.project_url))}" target="_blank" rel="noopener noreferrer">Visit live project <span>↗</span></a>`);

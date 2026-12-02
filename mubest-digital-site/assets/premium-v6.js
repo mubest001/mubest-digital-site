@@ -65,9 +65,9 @@
     if(!list.length)return;
     const bySlug=new Map(list.map(project=>[String(project.slug||''),project]));
     const matched=$$('.work-card',grid).map(card=>{
-      const url=$('a[href*="slug="]',card)?.href;
+      const url=$('a[href*="slug="],a[href*="/portfolio/projects/"]',card)?.href;
       if(!url)return null;
-      try{const slug=new URL(url).searchParams.get('slug')||'';return {card,project:bySlug.get(slug)};}catch{return null;}
+      try{const u=new URL(url);const slug=u.searchParams.get('slug')||u.pathname.match(/^\/portfolio\/projects\/([^/]+)\/?$/)?.[1]||'';return {card,project:bySlug.get(slug)};}catch{return null;}
     }).filter(item=>item?.project);
     if(!matched.length)return;
     const dialog=document.createElement('dialog');dialog.id='v6PreviewDialog';dialog.className='v6-preview-dialog';
@@ -88,7 +88,7 @@
       const services=Array.isArray(details.service_categories)?details.service_categories:[];
       $('.v6-preview-services',dialog).innerHTML=services.slice(0,4).map(x=>'<span>'+esc(x)+'</span>').join('');
       const slug=encodeURIComponent(project.slug||'');
-      $('.v6-preview-actions>.button',dialog).href='/portfolio/project/?slug='+slug;
+      $('.v6-preview-actions>.button',dialog).href='/portfolio/projects/'+slug+'/';
       $('.v6-preview-brief',dialog).href='/start-project/'+(services[0]?'?service='+encodeURIComponent(services[0]):'');
       $('[data-v6-index]',dialog).textContent=String(activeIndex+1).padStart(2,'0')+' / '+String(matched.length).padStart(2,'0')+'  ·  '+(project.category||'Selected work');
       $('.v6-preview-next',dialog).hidden=matched.length<=1;

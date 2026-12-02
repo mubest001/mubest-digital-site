@@ -50,7 +50,7 @@
     ]));
 
     container.innerHTML = list.map(item => {
-      const detailUrl = "/portfolio/project/?slug=" + encodeURIComponent(String(item.slug||""));
+      const detailUrl = "/portfolio/projects/" + encodeURIComponent(String(item.slug||"")) + "/";
       const existing = oldByTitle.get(String(item.title || "").trim().toLowerCase());
 
       const video= safeUrl(item.details?.walkthrough_video);

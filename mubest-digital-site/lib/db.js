@@ -217,6 +217,20 @@ async function seed() {
       [item.slug,item.title,item.summary,item.description,item.tag,item.icon,JSON.stringify(item.deliverables),item.sort_order,item.status]
     );
   }
+
+  // Refresh the original hero copy once; never overwrite a customized hero or an unrelated draft.
+  await sql.query(`
+    WITH migration AS (
+      INSERT INTO site_settings(key,value) VALUES ('home_positioning_v2_applied','true'::jsonb)
+      ON CONFLICT(key) DO NOTHING RETURNING key
+    )
+    UPDATE site_pages SET
+      published=published || jsonb_build_object('hero_title',$3::text,'hero_description',$4::text),
+      draft=CASE WHEN draft->>'hero_title'=$1 AND draft->>'hero_description'=$2
+        THEN draft || jsonb_build_object('hero_title',$3::text,'hero_description',$4::text) ELSE draft END
+    WHERE slug='home' AND published->>'hero_title'=$1 AND published->>'hero_description'=$2
+      AND EXISTS(SELECT 1 FROM migration)
+  `,["Digital work that moves your business forward.","From websites and ecommerce experiences to email marketing and creative content, I help businesses turn good ideas into digital work that works.","Better websites. Smarter marketing. Stronger brands.","I help businesses build professional websites, strengthen customer relationships through email marketing and stand out with compelling digital content."]);
   // Atomic, one-time additive catalogue migration. Preserve existing copy, status and custom services.
   await sql.query(`
     WITH migration AS (

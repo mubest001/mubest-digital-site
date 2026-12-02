@@ -110,7 +110,7 @@
       });
       const choice=candidates.slice(0,3);
       if(choice.length)related.innerHTML=choice.map(item=>{
-        const link='/portfolio/project/?slug='+encodeURIComponent(item.slug||'');
+        const link='/portfolio/projects/'+encodeURIComponent(item.slug||'')+'/';
         const src=safe(item.cover_image);
         return '<a class="case-related-card" href="'+esc(link)+'"><span class="case-related-visual">'+(src?'<img src="'+esc(src)+'" loading="lazy" alt="'+esc(item.title)+' preview">':'<strong>'+esc((item.title||'M')[0])+'</strong>')+'</span><small>'+esc(item.category||'Selected project')+'</small><h3>'+esc(item.title)+' <span aria-hidden="true">↗</span></h3><p>'+esc(item.excerpt||'')+'</p></a>';
       }).join('');
